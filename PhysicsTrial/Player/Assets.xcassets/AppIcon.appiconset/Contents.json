@@ -1,0 +1,74 @@
+{
+  "images": [
+    {
+      "size": "16x16",
+      "scale": "1x",
+      "filename": "App16.png",
+      "idiom": "mac"
+    },
+    {
+      "size": "16x16",
+      "scale": "2x",
+      "filename": "App32.png",
+      "idiom": "mac"
+    },
+    {
+      "size": "32x32",
+      "scale": "1x",
+      "filename": "App32.png",
+      "idiom": "mac"
+    },
+    {
+      "size": "32x32",
+      "scale": "2x",
+      "filename": "App64.png",
+      "idiom": "mac"
+    },
+    {
+      "size": "128x128",
+      "scale": "1x",
+      "filename": "App128.png",
+      "idiom": "mac"
+    },
+    {
+      "size": "128x128",
+      "scale": "2x",
+      "filename": "App256.png",
+      "idiom": "mac"
+    },
+    {
+      "size": "256x256",
+      "scale": "1x",
+      "filename": "App256.png",
+      "idiom": "mac"
+    },
+    {
+      "size": "256x256",
+      "scale": "2x",
+      "filename": "App512.png",
+      "idiom": "mac"
+    },
+    {
+      "size": "512x512",
+      "scale": "1x",
+      "filename": "App512.png",
+      "idiom": "mac"
+    },
+    {
+      "size": "512x512",
+      "scale": "2x",
+      "filename": "App1024.png",
+      "idiom": "mac"
+    },
+    {
+      "size": "1024x1024",
+      "idiom": "universal",
+      "platform": "ios",
+      "filename": "App1024.png"
+    }
+  ],
+  "info": {
+    "version": 1,
+    "author": "xcode"
+  }
+}

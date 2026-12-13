@@ -1,12 +1,29 @@
 # Pinball Cider Mill
 
-Design a pinball table on a computer and play it on a Nintendo 64. This early prototype turns a small [Vector Pinball](https://github.com/dozingcat/Vector-Pinball) table into a standalone N64 cartridge image.
+Play Apple Multiball on Apple platforms or in an N64 emulator. Experiment with a small pinball table in [Vector Pinball](https://github.com/dozingcat/Vector-Pinball), then turn your edits into a standalone N64 ROM.
 
-<p align="center"><img src="Brand/PCM/Apple-Multiball.png" alt="Concept art of leaf flippers feeding apples into a brass-geared cider mill" width="760"></p>
+[Download the preview builds](https://github.com/mhullberg/Pinball-Cider-Mill/releases/tag/v0.1.0-preview) · [Watch N64 gameplay](N64/AppleMultiball/Apple-Multiball-Gameplay.mp4) · [Read the design research](Research/Astra-01.md)
 
-*Apple Multiball* is concept art for the export sequence. The playable demo uses a simple seven-part test table.
+![Apple Multiball on Mac](Native/Evidence/Mac.png)
 
-## Play the demo
+## Play Apple Multiball
+
+Keep three apples in play, light the bumpers and fill the cider press over three waves.
+
+| Edition | Where to start |
+| --- | --- |
+| [Classic](Native/README.md) | Open Native/PCM.xcodeproj for Mac, iPhone or iPad. Use Space to launch and Z and / to flip on Mac. |
+| [Physics Trial](PhysicsTrial/README.md) | Open PhysicsTrial/PCM.xcodeproj to compare rolling, spin, flipper contact and impact feedback. Run PhysicsTrial/check.sh for the regression tests. |
+| [N64 homebrew](N64/AppleMultiball/README.md) | Extract [Apple-Multiball.zip](N64/AppleMultiball/Apple-Multiball.zip) and load the .z64 in an NTSC-compatible emulator. A launches and L/R flip. |
+
+The two Apple apps have separate preferences. The preview Mac builds are ad hoc signed for Apple Silicon and have not been notarized. macOS may block downloaded builds. You can build from source with Xcode. Both apps support extended controller inputs through Game Controller. Shoulder buttons flip, the D-pad nudges and A launches or pauses.
+
+Classic ran on Mac and in iPhone and iPad simulators. The [trial tests](PhysicsTrial/results.txt) also ran in an [iPhone simulator](PhysicsTrial/simulator.txt). The physics parameters still need calibration against a real machine. Controller feel, physical iPhone haptics and original N64 hardware remain unverified.
+
+Apple Multiball uses hand-built tables. The native editor, AI-assisted authoring, Windows player and [widescreen concept](Brand/PCM/Apple-Multiball-Wide.png) are future work.
+
+## Try the N64 exporter
+
 
 [Download both ROMs and notices](https://raw.githubusercontent.com/mhullberg/Pinball-Cider-Mill/main/N64/PCM-N64.zip) · [Watch emulator gameplay](N64/PCM-Gameplay.mp4) · [SHA-256 checksums](N64/checksums.txt)
 

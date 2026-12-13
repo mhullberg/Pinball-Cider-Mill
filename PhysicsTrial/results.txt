@@ -1,0 +1,16 @@
+1 between 3475 3 3056
+2 between 9650 6 7177
+3 over 14625 9 10599
+PASS
+1s roll m, m/s 0.3285580009285468 0.6567739321008063
+6120 passive rebounds passed
+5 vs 23 units outgoing m/s 0.5084227107829213 1.8896804696014384
+Pair velocities SIMD2<Double>(20.0, 10.0) SIMD2<Double>(200.0, 50.0)
+Rest 2s silent
+FPS 30 3125 2 180
+FPS 60 3125 2 180
+FPS 90 3125 2 180
+FPS 120 3125 2 180
+FPS 144 3125 2 180
+360 directions at 8 m/s, valid drains in first 2 seconds 64
+PHYSICS PASS
