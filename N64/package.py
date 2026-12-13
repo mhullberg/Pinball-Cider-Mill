@@ -1,11 +1,15 @@
 from pathlib import Path
 import hashlib,struct
 rom=bytearray(Path('ipl3.bin').read_bytes())
-assert hashlib.sha256(rom).hexdigest()=='f522db2e31a701f82597f399e76d55c9487760d015aff9d90176b463ae39a068'
+if hashlib.sha256(rom).hexdigest() != 'f522db2e31a701f82597f399e76d55c9487760d015aff9d90176b463ae39a068':
+    raise SystemExit('Invalid IPL3 bootloader SHA-256 digest')
 rom[32:52]=b'PCM MILL TEST'.ljust(20)
 rom[59:64]=b'NPCE\0'
-rom+=Path('build/game.bin').read_bytes()
-assert len(rom)<0x101000
+# Read at most the first disallowed size, even for a very large input.
+with Path('build/game.bin').open('rb') as payload:
+    rom += payload.read(0x101000 - len(rom))
+if len(rom) >= 0x101000:
+    raise SystemExit('Game payload must be smaller than 1 MiB')
 rom=rom.ljust(0x200000,b'\0')
 # 6102 CRC for tools expecting conventional header checksums.
 mask=0xffffffff

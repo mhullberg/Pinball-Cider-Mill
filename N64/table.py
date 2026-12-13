@@ -1,17 +1,50 @@
 """Compile the seven-part PCM probe, not arbitrary Vector tables."""
-import json,sys,math
+import json
+import math
+import sys
 from pathlib import Path
-t=json.loads(Path(sys.argv[1]).read_text())
-base=json.loads(Path('../Research/probe.json').read_text())
-els={x['id']:x for x in t['elements']}
-bumper=els['pop']
-x,y=map(float,bumper['position'])
-points=int(bumper['score'])
-assert 2.5<=x<=13.5 and 8<=y<=21.5 and 0<points<=999
-base['elements'][-1].update(position=bumper['position'],score=points)
-for key in ['targetTimeRatio','launchDeadZone']:
-    t.pop(key,None)
-assert t==base,'Only the reference table and bumper edits are supported'
+
+
+def validate(table, base):
+    if not isinstance(table, dict) or not isinstance(table.get("elements"), list):
+        raise ValueError("Expected a table with an elements array")
+    elements = table["elements"]
+    if len(elements) != len(base["elements"]) or not isinstance(elements[-1], dict):
+        raise ValueError("Expected the seven-element reference layout")
+
+    bumper = elements[-1]
+    points = bumper.get("score")
+    if type(points) is not int or not 1 <= points <= 999:
+        raise ValueError("Bumper score must be an integer from 1 to 999")
+
+    position = bumper.get("position")
+    if not isinstance(position, list) or len(position) != 2:
+        raise ValueError("Bumper position must be a pair of coordinates")
+    try:
+        # Vector's inspector also writes decimal coordinates as strings.
+        x, y = map(float, position)
+    except (ValueError, TypeError, OverflowError):
+        raise ValueError("Invalid bumper position") from None
+    if not (math.isfinite(x) and math.isfinite(y) and 2.5 <= x <= 13.5 and 8 <= y <= 21.5):
+        raise ValueError("Bumper position must be finite and inside the supported bounds")
+
+    base["elements"][-1].update(position=position, score=points)
+    for key in ("targetTimeRatio", "launchDeadZone"):
+        table.pop(key, None)
+    # Compare JSON types too, so true cannot replace 1 in a fixed field.
+    if json.dumps(table, sort_keys=True) != json.dumps(base, sort_keys=True):
+        raise ValueError("Only the reference layout and bumper edits are supported")
+    return x, y, points
+
+
+try:
+    t = json.loads(Path(sys.argv[1]).read_text())
+    x, y, points = validate(t, json.loads(Path("../Research/probe.json").read_text()))
+except ValueError as exc:
+    raise SystemExit(f"Invalid table: {exc}") from None
+
+els = {element["id"]: element for element in t["elements"]}
+bumper = els["pop"]
 lines=[]
 def define(key,n):
     lines.append('#define '+key+' '+(str(float(n))+'f'))
