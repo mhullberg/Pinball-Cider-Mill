@@ -1,0 +1,14 @@
+.DS_Store
+.local/
+Licensing/
+Astra-Research.md
+Brand/*.zip
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+__pycache__/
+*.py[cod]
+.venv/
+*.bgra

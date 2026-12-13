@@ -1,0 +1,1 @@
+perl -e 'alarm 25; exec @ARGV' jdk/Contents/Home/bin/java --module-path fx --add-modules javafx.controls --enable-native-access=ALL-UNNAMED,javafx.graphics -cp 'jars/*:classes:vp/editor/resources:vp/shared-assets' com.dozingcatsoftware.vectorpinball.editor.MacProbe > run.log 2> errors.log

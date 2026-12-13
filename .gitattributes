@@ -1,0 +1,5 @@
+# Preserve byte-for-byte editor output and fixture hashes.
+Research/*.json -text
+Research/Mac-01/*.json -text whitespace=-blank-at-eol
+*.z64 binary
+*.bin binary

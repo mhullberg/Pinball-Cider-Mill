@@ -1,0 +1,63 @@
+{
+    "ballradius": "0.35",
+    "elements": [
+        {
+            "class": "WallElement",
+            "id": "west",
+            "position": [1, 0, 1, 23]
+        }, 
+        {
+            "class": "WallElement",
+            "id": "east",
+            "position": [15, 0, 15, 23]
+        }, 
+        {
+            "class": "WallElement",
+            "id": "top",
+            "position": [1, 23, 15, 23]
+        }, 
+        {
+            "class": "WallElement",
+            "id": "drain",
+            "kill": true,
+            "position": [1, 1, 15, 1]
+        }, 
+        {
+            "class": "FlipperElement",
+            "downspeed": 6,
+            "id": "left",
+            "length": 3,
+            "maxangle": 28,
+            "minangle": -25,
+            "position": [3, 5],
+            "upspeed": 12
+        }, 
+        {
+            "class": "FlipperElement",
+            "downspeed": 6,
+            "id": "right",
+            "length": -3,
+            "maxangle": 28,
+            "minangle": -25,
+            "position": [13, 5],
+            "upspeed": 12
+        }, 
+        {
+            "class": "BumperElement",
+            "id": "pop",
+            "kick": 3,
+            "position": [9, 17],
+            "radius": 1,
+            "score": 125
+        }
+    ],
+    "gravity": "8",
+    "height": 24,
+    "launchDeadZone": [17, 0, 18, 1],
+    "launchPosition": ["8", "3"],
+    "launchVelocity": [0, 17],
+    "launchVelocityRandomDelta": [0, 0],
+    "mercyBallDuration": 0,
+    "targetTimeRatio": "1",
+    "width": 16
+}
