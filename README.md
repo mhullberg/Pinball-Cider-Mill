@@ -6,6 +6,14 @@ Play Apple Multiball on Apple platforms or in an N64 emulator. Experiment with a
 
 ![Apple Multiball on Mac](Native/Evidence/Mac.png)
 
+## Grand Harvest for Windows
+
+[Download the 2026 preview](https://github.com/mhullberg/Pinball-Cider-Mill/releases/tag/v0.2.0-preview) · [Play and build tables](Windows/README.md)
+
+![Grand Harvest attract display](Windows/Evidence/attract.png)
+
+Play a four-flipper table, design a new bumper layout, or try gravity toward either side, the top or both outer edges. The Windows x64 package includes a C# WebView2 host and an offline browser edition. The original Apple and N64 games remain separate.
+
 ## Play Apple Multiball
 
 Keep three apples in play, light the bumpers and fill the cider press over three waves.
@@ -20,7 +28,7 @@ The two Apple apps have separate preferences. The preview Mac builds are ad hoc 
 
 Classic ran on Mac and in iPhone and iPad simulators. The [trial tests](PhysicsTrial/results.txt) also ran in an [iPhone simulator](PhysicsTrial/simulator.txt). The physics parameters still need calibration against a real machine. Controller feel, physical iPhone haptics and original N64 hardware remain unverified.
 
-Apple Multiball uses hand-built tables. The native editor, AI-assisted authoring, Windows player and [widescreen concept](Brand/PCM/Apple-Multiball-Wide.png) are future work.
+Apple Multiball uses hand-built tables. The [widescreen concept](Brand/PCM/Apple-Multiball-Wide.png) inspired the separate Grand Harvest prototype. Its JSON tables currently run only in Grand Harvest.
 
 ## Try the N64 exporter
 
@@ -49,7 +57,7 @@ The first ball launches automatically. On Mill Test, tap left on the D-pad just 
 
 - [Build the ROMs](N64/README.md) with Python 3 and Zig 0.14.1. The C runtime runs on the N64. The converter currently accepts only the reference layout with changes to bumper position and score.
 - [Open the interactive table](Research/probe-interactive.json) in Vector Pinball. The [Mac test notes](Research/Mac-01/README.md) explain the launch settings and how the edited table was verified.
-- Read the [architecture study](Research/Astra-01.md) and [editor model tests](Research/Editor-check.md). The native Swift editor and C# Windows frontend are planned.
+- Read the [architecture study](Research/Astra-01.md) and [editor model tests](Research/Editor-check.md). The native Swift editor is still planned.
 - Browse the [icon and animation concepts](Brand/PCM).
 
 Both silent NTSC ROMs ran in Mupen64Plus-Next on Apple Silicon through Hull-Crisp. Original console hardware and flash cartridges remain untested.

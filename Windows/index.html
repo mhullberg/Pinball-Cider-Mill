@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline';"
+  />
+  <title>Grand Harvest • Pinball Cider Mill</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at center, #153735, #040b0f 73%);
+      font: 15px system-ui;
+      color: #fff2ce;
+      overflow: hidden;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #416261;
+      border-radius: 8px;
+      background: #102629;
+      padding: 0.55em 0.85em;
+      cursor: pointer;
+    }
+    button:hover,
+    button:focus-visible {
+      background: #254640;
+      border-color: #68efd6;
+    }
+    button:disabled {
+      opacity: 0.4;
+    }
+    button.gold {
+      color: #2c1601;
+      background: linear-gradient(#ffe38c, #ffac24);
+      font-weight: 800;
+      border-color: #ffe4a6;
+      box-shadow: 0 0 18px #ffae251f;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    #layout {
+      height: 100dvh;
+      display: flex;
+    }
+    main {
+      min-width: 0;
+      flex: 1;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      align-items: center;
+    }
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1em;
+      padding: 0.68em 1.45em;
+      background: #051317;
+      border-bottom: 1px solid #35514a;
+      font-size: clamp(12px, 1.05vw, 18px);
+    }
+    header section {
+      display: grid;
+      gap: 2px;
+    }
+    b,
+    small,
+    .caps {
+      font-size: 0.73em;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #77dfc3;
+    }
+    strong {
+      font:
+        800 1.65em ui-monospace,
+        Consolas,
+        monospace;
+      letter-spacing: 0.04em;
+      color: #ffce68;
+      text-shadow: 0 0 14px #ffbf4155;
+    }
+    h1 {
+      font: italic 900 1.52em Georgia;
+      color: #ffdb88;
+    }
+    footer {
+      border-top: 1px solid #38534a;
+      border-bottom: 0;
+    }
+    footer div {
+      display: flex;
+      gap: 0.65em;
+      align-items: center;
+    }
+    #stage {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      min-height: 0;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      touch-action: none;
+    }
+    #card {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at top, #16443c, #021315 80%);
+      box-shadow:
+        0 0 0 4px #072326,
+        0 0 0 6px #bc7f26,
+        0 12px 65px #000b,
+        inset 0 0 40px #000a;
+      border: 2px solid #f6cc73;
+      text-align: center;
+      border-radius: 26px;
+      padding: 1.2em 2em;
+      min-width: 19em;
+      font-size: clamp(13px, min(1.48vw, 2.3vh), 26px);
+      white-space: nowrap;
+    }
+    h2 {
+      font:
+        italic 900 2.85em/0.98 Georgia,
+        serif;
+      letter-spacing: -0.04em;
+      background: linear-gradient(#fffce7 15%, #ffc043 75%);
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px #922e0a);
+      margin: 0.17em auto;
+    }
+    #card p {
+      margin: 0.85em 0;
+      color: #fce9bc;
+      font-size: 0.85em;
+    }
+    #card button {
+      padding: 0.62em 1.7em;
+    }
+    #card small {
+      display: block;
+      margin-top: 1em;
+      font-size: 0.58em;
+    }
+    #progress {
+      width: 10em;
+      height: 0.38em;
+      background: #283e3e;
+      border-radius: 10px;
+      margin-top: 3px;
+    }
+    #fill {
+      height: 100%;
+      background: #ffbd45;
+      border-radius: 10px;
+    }
+    #mission {
+      font-weight: bold;
+    }
+    aside {
+      width: clamp(330px, 29vw, 480px);
+      overflow: auto;
+      background: #091c20;
+      border-left: 1px solid #31514e;
+      padding: 20px;
+    }
+    aside > * {
+      margin-bottom: 12px;
+    }
+    aside h3 {
+      font: 700 26px Georgia;
+      margin: 0 0 12px;
+    }
+    aside p,
+    summary {
+      color: #add0c9;
+      font-size: 0.89em;
+      line-height: 1.5;
+    }
+    aside textarea {
+      width: 100%;
+      resize: vertical;
+      cursor: text;
+    }
+    aside div {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    aside select {
+      max-width: 100%;
+    }
+    aside button {
+      font-size: 14px;
+    }
+    #status {
+      color: #ffce68;
+      min-height: 2em;
+    }
+    #hint {
+      color: #add0c9;
+      font-size: 0.93em;
+    }
+    #notice {
+      position: absolute;
+      top: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #00191dea;
+      border: 1px solid #e4af54;
+      border-radius: 10px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      padding: 8px 18px;
+      pointer-events: none;
+    }
+    dialog {
+      max-width: 520px;
+      color: #ffecc6;
+      background: #0b2225;
+      border: 1px solid #bd964b;
+      border-radius: 16px;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    dialog::backdrop {
+      background: #000a;
+    }
+    dialog p {
+      margin-bottom: 14px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 1100px) {
+      #hint,
+      .extra {
+        display: none;
+      }
+      footer,
+      header {
+        gap: 5px;
+        padding: 0.6em;
+      }
+      .hideSmall {
+        display: none;
+      }
+    }
+    @media (max-width: 720px) {
+      #layout {
+        flex-direction: column;
+      }
+      aside {
+        width: 100%;
+        max-height: 46vh;
+      }
+      .logo {
+        display: none;
+      }
+      #card {
+        font-size: 11px;
+      }
+      header,
+      footer {
+        font-size: 11px;
+      }
+      #progress {
+        width: 7em;
+      }
+    }
+
+    .side {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(24%, 275px);
+      background: linear-gradient(130deg, #12332f, #05171b);
+      border: 1px solid #366554;
+      border-radius: 20px;
+      padding: 1.5em;
+      font-size: clamp(12px, 1.2vw, 20px);
+      box-shadow: 0 10px 50px #0005;
+    }
+    .side strong {
+      display: block;
+      margin: 0.25em 0 0.6em;
+    }
+    .side p {
+      font-size: 0.92em;
+      line-height: 1.55;
+      color: #ddedda;
+    }
+    #compass {
+      left: 4%;
+    }
+    #ledger {
+      right: 4%;
+    }
+    #arrow {
+      font-size: 4em;
+      line-height: 1.2;
+    }
+    header {
+      white-space: nowrap;
+    }
+    main:has(+ aside:not([hidden])) .extra,
+    main:has(+ aside:not([hidden])) .hideSmall {
+      display: none;
+    }
+  </style>
+  <div id="layout">
+    <main>
+      <header>
+        <section class="logo">
+          <b>Pinball Cider Mill</b>
+          <h1>Grand Harvest</h1>
+        </section>
+        <section>
+          <b id="scoreTitle">Score</b><strong id="score"></strong>
+        </section>
+        <section>
+          <b id="mode">Cider rush</b><span id="mission"></span>
+          <div id="progress"><div id="fill"></div></div>
+        </section>
+        <section><b>Jackpot</b><strong id="stars"></strong></section>
+        <section class="hideSmall">
+          <b>Twin press</b><strong id="press"></strong>
+        </section>
+        <section><b>Wave</b><strong id="wave"></strong></section>
+        <section class="extra">
+          <b>Table best</b><strong id="best"></strong>
+        </section>
+        <button id="edit">✎ Studio</button>
+      </header>
+      <div id="stage">
+        <canvas id="board"></canvas>
+        <section id="compass" class="side" hidden>
+          <b>Gravity</b><strong id="arrow"></strong><b>Shot speed</b
+          ><strong id="speed"></strong>
+          <p>
+            Follow the apples to the flippers. Left and right follow the rotated
+            table.
+          </p>
+        </section>
+        <section id="ledger" class="side" hidden>
+          <b>Best combo</b><strong id="streak"></strong><b>Jackpots</b
+          ><strong id="jackpots"></strong>
+          <p>Light every star for 5,000. Fill both presses for 2,000.</p>
+        </section>
+        <div id="notice" hidden></div>
+        <div id="card">
+          <b id="eyebrow">✦ &nbsp; Apple Multiball &nbsp; ✦</b>
+          <h2 id="title">Grand Harvest</h2>
+          <p id="caption">Light the orchard. Fill both presses.</p>
+          <button class="gold" id="start">▶ &nbsp; Start game</button
+          ><small id="sub">Space &nbsp; / &nbsp; Controller A</small>
+        </div>
+      </div>
+      <footer>
+        <div>
+          <button id="left">◀ Left</button><button id="right">Right ▶</button
+          ><span id="hint"
+            >Z / &nbsp; Flippers &nbsp; · &nbsp; A D &nbsp; Nudge</span
+          >
+        </div>
+        <b id="state"></b>
+        <div>
+          <button id="rules">Rules</button
+          ><button id="buzz" hidden>Rumble off</button
+          ><button id="sound">Sound on</button><button id="pause">Pause</button
+          ><button id="full" title="Full screen">⛶</button>
+        </div>
+      </footer>
+    </main>
+    <aside id="editor" hidden>
+      <b>PCM • Construction kit</b>
+      <h3>Table studio</h3>
+      <p>
+        Click open felt to place a part. Click a part to select it, then click a
+        new spot to move it. Coordinates follow the table.
+      </p>
+      <div>
+        <select id="part">
+          <option value="bumper">Bumper</option>
+          <option value="star">Star target</option>
+          <option value="spinner">Spinner</option></select
+        ><input
+          id="value"
+          type="number"
+          min="10"
+          max="5000"
+          value="100"
+          aria-label="Points"
+          style="width: 90px"
+        />pts
+      </div>
+      <div>
+        <button id="update">Update</button><button id="remove">Remove</button
+        ><button id="clear">Deselect</button>
+      </div>
+      <div>
+        <label for="gravity">Gravity</label
+        ><select id="gravity">
+          <option value="down">↓ Classic</option>
+          <option value="left">← Right to left</option>
+          <option value="right">→ Left to right</option>
+          <option value="up">↑ Bottom to top</option>
+          <option value="split">← Twin mills →</option>
+        </select>
+      </div>
+      <p id="stats"></p>
+      <b>Design assistant</b>
+      <textarea
+        id="request"
+        rows="3"
+        placeholder="Add two bumpers on the left worth 250 points"
+      ></textarea>
+      <div>
+        <button id="suggest">Suggest edit</button
+        ><button id="ollama" hidden>Ask Ollama</button>
+      </div>
+      <p>
+        Offline suggestions handle one short request. Ollama on Windows uses
+        your first local model when requested. Try “add a spinner”, “gravity
+        up”, “set slope to 7” or “multiball after 5 hits”.
+      </p>
+      <p id="status" role="status"></p>
+      <div id="approval" hidden>
+        <button id="accept" class="gold">Apply preview</button
+        ><button id="reject">Discard</button>
+      </div>
+      <div>
+        <button id="undo">Undo</button><button id="reset">Factory</button
+        ><button id="export">Export</button><button id="import">Import</button
+        ><input type="file" accept=".json" id="file" hidden />
+      </div>
+      <button id="play" class="gold">Save &amp; play</button>
+      <button id="cancel">Cancel</button>
+    </aside>
+  </div>
+  <dialog id="help">
+    <h1>Grand Harvest</h1>
+    <p>
+      Three waves. Light every star for 5,000 points. Feed both barrels for
+      2,000. Spinners give 500 extra. Chain hits within 1.8 seconds to build a
+      multiplier up to 5×.
+    </p>
+    <p>
+      Fill the hit meter to release extra apples and start a 12-second
+      double-score rush. Your last apple is protected at the start of each wave.
+    </p>
+    <p>
+      Shoulders or triggers flip. A launches, Menu pauses, D-pad nudges. Use Z
+      and / or the arrow keys for linked pairs, Q W O P for individual leaves, A
+      D to nudge and Space to start or pause. Left and right follow the machine
+      as it rotates.
+    </p>
+    <p>
+      Twin mills has an open center crossing. Edits mirror across both halves.
+      Scoring, lights and flippers are linked.
+    </p>
+    <button id="close">Close</button>
+  </dialog>
+  <script>
+    const artwork = "data:image/png;base64,ARTWORK";
+  </script>
+  <script>
+    GAME_CODE;
+  </script>
+</html>
